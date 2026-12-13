@@ -31,6 +31,18 @@ STATIONS = [
     "8770475",  # Port Arthur
     "8768094",  # Calcasieu Pass, LA
     "8774770",  # Rockport
+    "8772471",  # Freeport Harbor
+    "8773701",  # Port O'Connor
+    "8773767",  # Matagorda Bay Entrance Channel
+    "8775237",  # Port Aransas
+    "8775870",  # Bob Hall Pier, Corpus Christi
+    # backups
+    "8771972",  # San Luis Pass
+    "8771486",  # Galveston Railroad Bridge
+    "8773259",  # Port Lavaca
+    "8773037",  # Seadrift
+    "8775296",  # USS Lexington, Corpus Christi
+    "8774230",  # Aransas Wildlife Refuge
 ]
 START_YEAR, END_YEAR = 1980, 2023
 MAX_DIST_KM = 500
@@ -189,7 +201,11 @@ def main():
 
     rows = []
     for station in STATIONS:
-        info = station_info(station)
+        try:
+            info = station_info(station)
+        except (RuntimeError, KeyError, IndexError) as err:
+            print(f"{station}: metadata unavailable, skipped ({err})")
+            continue
         if info is None:
             print(f"{station}: no minor flood threshold, skipped")
             continue
